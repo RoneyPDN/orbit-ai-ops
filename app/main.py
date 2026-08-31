@@ -15,6 +15,7 @@ from app.integrations.contracts import NoExternalAdapter
 from app.providers import OllamaLocalProvider
 from app.rag import ingest_document, status as rag_status
 from app.stock_graph import analyze_stock_risk
+from app.evaluations import run_copilot_evaluation
 
 
 @asynccontextmanager
@@ -142,6 +143,10 @@ def add_knowledge_document(body: KnowledgeDocumentIn, request: Request,
 
 @app.post("/api/ai/stock-risk/{product_id}")
 def stock_risk(product_id: int): return analyze_stock_risk(product_id)
+
+
+@app.get("/api/evaluations/copilot")
+def copilot_evaluation(): return run_copilot_evaluation()
 
 
 @app.get("/api/llmops/runs")
